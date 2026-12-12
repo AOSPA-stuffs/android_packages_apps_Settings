@@ -31,6 +31,10 @@ import static org.mockito.Mockito.when;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.app.admin.DevicePolicyManager;
+import android.app.admin.EnforcingAdmin;
+import android.app.admin.PolicyEnforcementInfo;
+import android.app.admin.UnknownAuthority;
+import android.content.ComponentName;
 import android.content.Context;
 import android.os.UserHandle;
 import android.platform.test.flag.junit.SetFlagsRule;
@@ -55,6 +59,8 @@ import org.mockito.junit.MockitoJUnit;
 import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+
+import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = {ShadowUtils.class,
@@ -85,7 +91,7 @@ public class ContentProtectionTogglePreferenceControllerTest {
     @Before
     public void setUp() {
         mShadowUserManager = ShadowUserManager.getShadow();
-        mShadowUserManager.setGuestUser(false);
+        mShadowUserManager.setIsAdminUser(true);
         mController = new TestContentProtectionTogglePreferenceController();
         SettingsMainSwitchPreference switchPreference = new SettingsMainSwitchPreference(mContext);
         when(mMockPreferenceScreen.findPreference(mController.getPreferenceKey()))
@@ -277,8 +283,8 @@ public class ContentProtectionTogglePreferenceControllerTest {
     }
 
     @Test
-    public void updateState_flagEnabled_noEnforcedAdmin_guestUser_switchBarDisabled() {
-        mShadowUserManager.setGuestUser(true);
+    public void updateState_flagEnabled_noEnforcedAdmin_nonAdminUser_switchBarDisabled() {
+        mShadowUserManager.setIsAdminUser(false);
         mSetFlagsRule.enableFlags(FLAG_MANAGE_DEVICE_POLICY_ENABLED);
         mContentProtectionPolicy = DevicePolicyManager.CONTENT_PROTECTION_ENABLED;
         setupForUpdateState();
@@ -289,13 +295,15 @@ public class ContentProtectionTogglePreferenceControllerTest {
     }
 
     @Test
-    public void updateState_flagEnabled_noEnforcedAdmin_nonGuestUser_switchBarEnabled() {
+    public void updateState_flagEnabled_noEnforcedAdmin_adminUser_switchBarEnabled() {
+        mShadowUserManager.setIsAdminUser(true);
         mSetFlagsRule.enableFlags(FLAG_MANAGE_DEVICE_POLICY_ENABLED);
         mContentProtectionPolicy = DevicePolicyManager.CONTENT_PROTECTION_ENABLED;
         setupForUpdateState();
 
         mController.updateState(mMockSwitchPreference);
 
+        // Verify that the switch bar is *not* set to disabled.
         verify(mMockSwitchPreference, never()).setEnabled(false);
     }
 
@@ -368,6 +376,39 @@ public class ContentProtectionTogglePreferenceControllerTest {
         mController.onCheckedChanged(/* switchView= */ null, /* isChecked= */ false);
 
         assertThat(getContentProtectionGlobalSetting()).isEqualTo(-1);
+    }
+
+    @Test
+    public void onSwitchChanged_switchChecked_nonAdminUser_doesNotChangeSetting() {
+        Settings.Global.putInt(
+                mContext.getContentResolver(), KEY_CONTENT_PROTECTION_PREFERENCE, 0);
+        mShadowUserManager.setIsAdminUser(false);
+        int initialSetting = getContentProtectionGlobalSetting();
+
+        boolean result = mController.setChecked(true);
+
+        assertThat(result).isFalse();
+        assertThat(getContentProtectionGlobalSetting()).isEqualTo(initialSetting);
+    }
+
+    @Test
+    public void onSwitchChanged_switchUnchecked_nonAdminUser_doesNotChangeSetting() {
+        Settings.Global.putInt(
+                mContext.getContentResolver(), KEY_CONTENT_PROTECTION_PREFERENCE, 1);
+        mShadowUserManager.setIsAdminUser(false);
+        int initialSetting = getContentProtectionGlobalSetting();
+
+        boolean result = mController.setChecked(false);
+
+        assertThat(result).isFalse();
+        assertThat(getContentProtectionGlobalSetting()).isEqualTo(initialSetting);
+    }
+
+    private void setUpEnforcingAdmin() {
+        mShadowDevicePolicyManager.setPolicyEnforcementInfoForPolicy(
+                DevicePolicyIdentifiers.CONTENT_PROTECTION_POLICY,
+                new PolicyEnforcementInfo(List.of(mEnforcingAdmin)));
+        mController = new TestContentProtectionTogglePreferenceController();
     }
 
     private int getContentProtectionGlobalSetting() {

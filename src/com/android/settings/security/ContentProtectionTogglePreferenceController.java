@@ -96,6 +96,12 @@ public class ContentProtectionTogglePreferenceController extends TogglePreferenc
                 return false;
             }
         }
+
+        final UserManager userManager = mContext.getSystemService(UserManager.class);
+        if (userManager == null || !userManager.isAdminUser()) {
+            return false;
+        }
+
         Settings.Global.putInt(
                 mContentResolver, KEY_CONTENT_PROTECTION_PREFERENCE, isChecked ? 1 : -1);
         return true;
@@ -132,7 +138,7 @@ public class ContentProtectionTogglePreferenceController extends TogglePreferenc
 
         UserManager userManager = mContext.getSystemService(UserManager.class);
         if (userManager != null
-                && userManager.isGuestUser()
+                && !userManager.isAdminUser()
                 && mSwitchBar != null) {
             mSwitchBar.setEnabled(false);
         }

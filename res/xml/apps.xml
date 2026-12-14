@@ -107,24 +107,10 @@
             android:value="com.android.settings.Settings$AppBatteryUsageActivity"/>
     </Preference>
 
-    <com.android.settings.applications.KeyboxDataPreference
-        android:key="keybox_data_setting"
-        android:title="@string/keybox_data_title"
-        android:order="19"
-        android:summary="@string/keybox_data_summary"
-        android:defaultValue=""/>
-
-    <com.android.settings.applications.PifDataPreference
-        android:key="pif_data_setting"
-        android:title="@string/pif_data_title"
-        android:order="18"
-        android:summary="@string/pif_data_summary"
-        android:defaultValue=""/>
-
     <co.aospa.framework.preference.SecureSettingSwitchPreference
         android:key="hide_screen_capture_status"
         android:title="@string/hide_screen_capture_status_title"
-        android:order="19"
+        android:order="18"
         android:summary="@string/hide_screen_capture_status_summary"
         android:defaultValue="false"/>
 
@@ -132,7 +118,7 @@
         android:key="special_access"
         android:fragment="com.android.settings.applications.specialaccess.SpecialAccessSettings"
         android:title="@string/special_access"
-        android:order="20"/>
+        android:order="19"/>
 
     <PreferenceCategory
         android:key="advanced_category"

@@ -107,18 +107,18 @@
             android:value="com.android.settings.Settings$AppBatteryUsageActivity"/>
     </Preference>
 
-    <co.aospa.framework.preference.SecureSettingSwitchPreference
-        android:key="hide_screen_capture_status"
-        android:title="@string/hide_screen_capture_status_title"
-        android:order="18"
-        android:summary="@string/hide_screen_capture_status_summary"
-        android:defaultValue="false"/>
-
     <Preference
         android:key="special_access"
         android:fragment="com.android.settings.applications.specialaccess.SpecialAccessSettings"
         android:title="@string/special_access"
-        android:order="19"/>
+        android:order="18"/>
+
+    <co.aospa.framework.preference.SecureSettingSwitchPreference
+        android:key="hide_screen_capture_status"
+        android:title="@string/hide_screen_capture_status_title"
+        android:order="19"
+        android:summary="@string/hide_screen_capture_status_summary"
+        android:defaultValue="false"/>
 
     <PreferenceCategory
         android:key="advanced_category"

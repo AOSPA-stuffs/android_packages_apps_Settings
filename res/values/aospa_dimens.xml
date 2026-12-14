@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- App list (BaseAppListSettingsFragment) -->
+    <dimen name="app_list_search_bar_radius">28dp</dimen>
+    <dimen name="app_list_item_inner_radius">4dp</dimen>
+    <dimen name="app_list_item_gap">2dp</dimen>
+    <dimen name="app_list_group_gap">12dp</dimen>
+</resources>

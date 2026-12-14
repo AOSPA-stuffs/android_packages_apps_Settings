@@ -97,7 +97,7 @@
 
     <Preference
         android:key="app_battery_usage"
-        android:order="16"
+        android:order="17"
         android:title="@string/app_battery_usage_title"
         android:summary="@string/app_battery_usage_summary"
         settings:controller="com.android.settings.applications.AppBatteryUsagePreferenceController"
@@ -110,7 +110,7 @@
     <com.android.settings.applications.KeyboxDataPreference
         android:key="keybox_data_setting"
         android:title="@string/keybox_data_title"
-        android:order="17"
+        android:order="19"
         android:summary="@string/keybox_data_summary"
         android:defaultValue=""/>
 
@@ -133,6 +133,12 @@
         android:fragment="com.android.settings.applications.specialaccess.SpecialAccessSettings"
         android:title="@string/special_access"
         android:order="20"/>
+
+    <com.android.settings.applications.PifDataPreference
+        android:key="pif_data_setting"
+        android:title="@string/pif_data_title"
+        android:summary="@string/pif_data_summary"
+        android:defaultValue=""/>
 
     <PreferenceCategory
         android:key="advanced_category"

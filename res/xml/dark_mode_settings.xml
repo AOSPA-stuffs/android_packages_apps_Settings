@@ -37,6 +37,13 @@
         android:summary="@string/berry_black_theme_summary"
         android:defaultValue="false" />
 
+    <Preference
+        android:key="extended_dark_theme"
+        android:dependency="dark_ui_activated"
+        android:title="@string/extended_dark_theme_title"
+        android:summary="@string/extended_dark_theme_summary"
+        android:fragment="com.android.settings.display.darkmode.ExtendedDarkThemeSettings" />
+
     <com.android.settingslib.widget.BannerMessagePreference
         android:key="dark_ui_location_off"
         android:title="@string/twilight_mode_location_off_dialog_message"

@@ -50,6 +50,10 @@
     <string name="hide_developer_status_title">Hide developer status</string>
     <string name="hide_developer_status_summary">Hide developer status to selected apps</string>
 
+    <!-- Extended dark theme -->
+    <string name="extended_dark_theme_title">Extended dark theme</string>
+    <string name="extended_dark_theme_summary">Apply dark theme to selected apps that don\'t support it</string>
+
     <!-- Android debugging as root -->
     <string name="adb_enable_root">Rooted debugging</string>
     <string name="adb_enable_summary_root">Allow running Android debugging as root</string>
